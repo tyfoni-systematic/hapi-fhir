@@ -120,7 +120,7 @@ public class CacheAwareJpaSearchSvcImpl implements ICacheAwareJpaSearchSvc {
 			Search theSearchEntity,
 			ISearchBuilder<JpaPid> theSearchBuilder,
 			RequestPartitionId theRequestPartitionId) {
-		return new CacheAwareJpaSearchBundleProviderFirstPage(
+		return newFirstPageProvider(
 				myFhirContext,
 				theParams,
 				theRequestDetails,
@@ -141,7 +141,7 @@ public class CacheAwareJpaSearchSvcImpl implements ICacheAwareJpaSearchSvc {
 
 	@Override
 	public IBundleProvider continueExistingSearch(String theUuid, RequestDetails theRequestDetails) {
-		CacheAwareJpaSearchBundleProviderSubsequentPage retVal = new CacheAwareJpaSearchBundleProviderSubsequentPage(
+		CacheAwareJpaSearchBundleProviderSubsequentPage retVal = newSubsequentPageProvider(
 				myFhirContext,
 				theRequestDetails,
 				theUuid,
@@ -162,5 +162,77 @@ public class CacheAwareJpaSearchSvcImpl implements ICacheAwareJpaSearchSvc {
 		retVal.setRequestPartitionId(requestPartitionId);
 
 		return retVal;
+	}
+
+	/**
+	 * Lets a subclass supply its own first-page bundle provider.
+	 */
+	protected CacheAwareJpaSearchBundleProviderFirstPage newFirstPageProvider(
+			FhirContext theFhirContext,
+			SearchParameterMap theParams,
+			RequestDetails theRequestDetails,
+			CacheControlDirective theCacheControlDirective,
+			RequestPartitionId theRequestPartitionId,
+			Search theCandidateSearchEntity,
+			IInterceptorBroadcaster theInterceptorBroadcaster,
+			IPagingProvider thePagingProvider,
+			JpaStorageSettings theStorageSettings,
+			EntityManager theEntityManager,
+			IHapiTransactionService theTxService,
+			IRequestPartitionHelperSvc theRequestPartitionHelperSvc,
+			ISearchCacheSvc theSearchCacheSvc,
+			ISearchResultCacheSvc theSearchResultCacheSvc,
+			ExceptionService theExceptionService,
+			SearchBuilderFactory<JpaPid> theSearchBuilderFactory) {
+		return new CacheAwareJpaSearchBundleProviderFirstPage(
+				theFhirContext,
+				theParams,
+				theRequestDetails,
+				theCacheControlDirective,
+				theRequestPartitionId,
+				theCandidateSearchEntity,
+				theInterceptorBroadcaster,
+				thePagingProvider,
+				theStorageSettings,
+				theEntityManager,
+				theTxService,
+				theRequestPartitionHelperSvc,
+				theSearchCacheSvc,
+				theSearchResultCacheSvc,
+				theExceptionService,
+				theSearchBuilderFactory);
+	}
+
+	/**
+	 * Lets a subclass supply its own subsequent-page bundle provider.
+	 */
+	protected CacheAwareJpaSearchBundleProviderSubsequentPage newSubsequentPageProvider(
+			FhirContext theFhirContext,
+			RequestDetails theRequestDetails,
+			String theSearchUuid,
+			IInterceptorBroadcaster theInterceptorBroadcaster,
+			IPagingProvider thePagingProvider,
+			JpaStorageSettings theStorageSettings,
+			EntityManager theEntityManager,
+			IHapiTransactionService theTxService,
+			IRequestPartitionHelperSvc theRequestPartitionHelperSvc,
+			ISearchCacheSvc theSearchCacheSvc,
+			ISearchResultCacheSvc theSearchResultCacheSvc,
+			ExceptionService theExceptionService,
+			SearchBuilderFactory<JpaPid> theSearchBuilderFactory) {
+		return new CacheAwareJpaSearchBundleProviderSubsequentPage(
+				theFhirContext,
+				theRequestDetails,
+				theSearchUuid,
+				theInterceptorBroadcaster,
+				thePagingProvider,
+				theStorageSettings,
+				theEntityManager,
+				theTxService,
+				theRequestPartitionHelperSvc,
+				theSearchCacheSvc,
+				theSearchResultCacheSvc,
+				theExceptionService,
+				theSearchBuilderFactory);
 	}
 }
