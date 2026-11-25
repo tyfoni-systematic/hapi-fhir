@@ -34,6 +34,7 @@ import ca.uhn.fhir.jpa.batch2.jobs.term.base.TerminologyFileSetJson;
 import ca.uhn.fhir.jpa.dao.tx.IHapiTransactionService;
 import ca.uhn.fhir.jpa.entity.TermConcept;
 import ca.uhn.fhir.jpa.term.api.ITermCodeSystemStorageSvc;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -46,6 +47,7 @@ import static ca.uhn.fhir.jpa.batch2.jobs.term.base.TerminologyConstants.STEP_WE
  * to see descriptions of how this job works.
  */
 @Configuration
+@ConditionalOnProperty(name = "hapi.fhir.terminology.enabled", havingValue = "true", matchIfMissing = true)
 public class ImportLoincJobAppCtx {
 
 	public static final String JOB_ID_IMPORT_TERM_LOINC = "IMPORT_TERM_LOINC";
