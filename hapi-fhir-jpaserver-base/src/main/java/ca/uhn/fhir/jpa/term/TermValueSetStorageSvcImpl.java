@@ -65,6 +65,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
@@ -595,7 +596,13 @@ public class TermValueSetStorageSvcImpl implements ITermValueSetStorageSvc {
 							"Submitting pre-expansion job for ValueSet[url={}, version={}]",
 							parameters.getUrl(),
 							parameters.getVersion());
-					myJobCoordinator.startInstance(theRequestDetails, startRequest);
+					// The committed transaction can't be reused here: under JTA it no longer exists
+					myTxService
+							.withRequest(theRequestDetails)
+							.withPropagation(Propagation.REQUIRES_NEW)
+							.execute(() -> {
+								return myJobCoordinator.startInstance(theRequestDetails, startRequest);
+							});
 				}
 			});
 		}
