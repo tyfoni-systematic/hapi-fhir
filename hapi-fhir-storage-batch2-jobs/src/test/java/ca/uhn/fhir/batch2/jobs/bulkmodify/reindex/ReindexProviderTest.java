@@ -18,6 +18,7 @@ import ca.uhn.fhir.jpa.batch.models.Batch2JobStartResponse;
 import ca.uhn.fhir.jpa.model.config.PartitionSettings;
 import ca.uhn.fhir.jpa.model.util.JpaConstants;
 import ca.uhn.fhir.rest.api.Constants;
+import ca.uhn.fhir.rest.api.IResourceSupportedSvc;
 import ca.uhn.fhir.rest.api.MethodOutcome;
 import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import ca.uhn.fhir.rest.server.provider.ProviderConstants;
@@ -86,6 +87,9 @@ public class ReindexProviderTest {
 	@Mock(strictness = Mock.Strictness.LENIENT)
 	private IDaoRegistry myDaoRegistry;
 
+	@Mock(strictness = Mock.Strictness.LENIENT)
+	private IResourceSupportedSvc myResourceSupportedSvc;
+
 	@Captor
 	private ArgumentCaptor<JobInstanceStartRequest> myStartRequestCaptor;
 
@@ -102,6 +106,8 @@ public class ReindexProviderTest {
 
 		when(myDaoRegistry.isResourceTypeSupported(eq("Patient"))).thenReturn(true);
 		when(myDaoRegistry.isResourceTypeSupported(eq("Observation"))).thenReturn(true);
+		when(myResourceSupportedSvc.isSupported(any()))
+			.thenAnswer(t -> myDaoRegistry.isResourceTypeSupported(t.getArgument(0)));
 		when(myJobPartitionProvider.getPartitionedUrls(any(), any())).thenAnswer(t-> {
 			List<String> urls = t.getArgument(1, List.class);
 			return urls.stream().map(u -> new PartitionedUrl()

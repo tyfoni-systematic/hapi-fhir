@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>ca.uhn.hapi.fhir</groupId>
 	<artifactId>hapi-fhir-bom</artifactId>
-	<version>9.0.0</version>
+	<version>9.0.0-sse6</version>
 
 	<packaging>pom</packaging>
 	<name>HAPI FHIR BOM</name>
@@ -16,335 +16,340 @@
 
 		<relativePath>../hapi-deployable-pom/pom.xml</relativePath>
 	</parent>
+	<properties>
+		<hapifhir.version>9.0.0</hapifhir.version>
+		<sse.version>sse6</sse.version>
+		<hapifhircore.customized.version>6.10.3-sse1</hapifhircore.customized.version>
+	</properties>
 
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-android</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-base</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-caching-api</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-caching-caffeine</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-caching-guava</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-caching-testing</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-checkstyle</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-cli</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-cli-api</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-cli-app</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-client</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-client-apache-http5</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-client-okhttp</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-converter</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-dist</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-docs</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jaxrsserver-base</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpa</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpa-hibernate-services</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-base</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-elastic-test-utilities</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-ips</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-hfql</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-mdm</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-model</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-searchparam</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-subscription</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-dstu2</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-dstu3</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-r4</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-r4b</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-r5</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-jpaserver-test-utilities</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-repositories</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage-batch2-test-utilities</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-server</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-server-mdm</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-server-openapi</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-serviceloaders</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-spring-boot-autoconfigure</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-spring-boot-starter</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-sql-migrate</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage-batch2</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage-batch2-jobs</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage-mdm</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-storage-test-utilities</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-dstu2</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-dstu2.1</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-dstu3</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-hl7org-dstu2</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-r4</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-r4b</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-structures-r5</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-test-utilities</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-testpage-overlay</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 				<type>war</type>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-testpage-overlay</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 				<classifier>classes</classifier>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-dstu2</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-dstu2.1</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-dstu3</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-r4</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}-${sse.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-r4b</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-validation-resources-r5</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>hapi-fhir-server-cds-hooks</artifactId>
-				<version>${project.version}</version>
+				<version>${hapifhir.version}</version>
 			</dependency>
 			<!--
 				The org.hl7.fhir.core artifacts ship under our groupId but carry their own release
@@ -387,9 +392,9 @@
 				<version>${fhir_core_version}</version>
 			</dependency>
 			<dependency>
-				<groupId>${project.groupId}</groupId>
+				<groupId>ca.uhn.hapi.fhir</groupId>
 				<artifactId>org.hl7.fhir.r4</artifactId>
-				<version>${fhir_core_version}</version>
+				<version>${hapifhircore.customized.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
@@ -397,9 +402,9 @@
 				<version>${fhir_core_version}</version>
 			</dependency>
 			<dependency>
-				<groupId>${project.groupId}</groupId>
+				<groupId>ca.uhn.hapi.fhir</groupId>
 				<artifactId>org.hl7.fhir.r5</artifactId>
-				<version>${fhir_core_version}</version>
+				<version>${hapifhircore.customized.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
@@ -418,9 +423,9 @@
 				</exclusions>
 			</dependency>
 			<dependency>
-				<groupId>${project.groupId}</groupId>
+				<groupId>ca.uhn.hapi.fhir</groupId>
 				<artifactId>org.hl7.fhir.validation</artifactId>
-				<version>${fhir_core_version}</version>
+				<version>${hapifhircore.customized.version}</version>
 				<exclusions>
 					<exclusion>
 						<groupId>info.cqframework</groupId>

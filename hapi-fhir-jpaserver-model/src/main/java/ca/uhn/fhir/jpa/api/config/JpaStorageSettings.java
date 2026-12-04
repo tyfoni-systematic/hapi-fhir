@@ -407,6 +407,14 @@ public class JpaStorageSettings extends StorageSettings {
 	private boolean myUseCurrentVersionForUnknownCodeSystemVersion;
 
 	/**
+	 * FUT1-8341 a search may run longer than the default transaction timeout. With a JTA transaction manager
+	 * such as Atomikos the effective timeout is MIN(mySearchQueryTimeout, com.atomikos.icatch.max_timeout).
+	 */
+	private static final int DEFAULT_SEARCH_QUERY_TIMEOUT = 600;
+
+	private int mySearchQueryTimeout = DEFAULT_SEARCH_QUERY_TIMEOUT;
+
+	/**
 	 * This setting helps to enforce a threshold in number of resolved resources for DELETE by URL REST calls
 	 *
 	 * @since 7.2.0
@@ -2762,6 +2770,17 @@ public class JpaStorageSettings extends StorageSettings {
 	public void setUseCurrentVersionForUnknownCodeSystemVersion(
 			boolean theUseCurrentVersionForUnknownCodeSystemVersion) {
 		myUseCurrentVersionForUnknownCodeSystemVersion = theUseCurrentVersionForUnknownCodeSystemVersion;
+	}
+
+	/**
+	 * Transaction timeout in seconds for search queries (FUT1-8341).
+	 */
+	public int getSearchQueryTimeout() {
+		return mySearchQueryTimeout;
+	}
+
+	public void setSearchQueryTimeout(int theSearchQueryTimeout) {
+		mySearchQueryTimeout = theSearchQueryTimeout;
 	}
 
 	/**
