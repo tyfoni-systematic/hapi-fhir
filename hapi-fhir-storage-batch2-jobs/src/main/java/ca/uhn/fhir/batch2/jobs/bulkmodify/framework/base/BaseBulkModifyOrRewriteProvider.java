@@ -39,6 +39,7 @@ import ca.uhn.fhir.jpa.batch.models.Batch2JobStartResponse;
 import ca.uhn.fhir.jpa.model.config.PartitionSettings;
 import ca.uhn.fhir.jpa.model.util.JpaConstants;
 import ca.uhn.fhir.parser.IParser;
+import ca.uhn.fhir.rest.api.IResourceSupportedSvc;
 import ca.uhn.fhir.rest.api.server.RequestDetails;
 import ca.uhn.fhir.rest.server.RestfulServerUtils;
 import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
@@ -96,6 +97,9 @@ public abstract class BaseBulkModifyOrRewriteProvider {
 	@Autowired
 	private IDaoRegistry myDaoRegistry;
 
+	@Autowired
+	private IResourceSupportedSvc myResourceSupportedSvc;
+
 	/**
 	 * Subclasses should call this method to initiate a new job
 	 */
@@ -132,7 +136,7 @@ public abstract class BaseBulkModifyOrRewriteProvider {
 			if (urls.isEmpty()) {
 				List<String> list = new ArrayList<>();
 				for (String t : myContext.getResourceTypes()) {
-					if (myDaoRegistry.isResourceTypeSupported(t)) {
+					if (myResourceSupportedSvc.isSupported(t)) {
 						list.add(t + "?");
 					}
 				}

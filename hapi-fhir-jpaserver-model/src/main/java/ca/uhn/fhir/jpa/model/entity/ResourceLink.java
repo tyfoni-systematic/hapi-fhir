@@ -64,7 +64,11 @@ import java.util.Date;
 			// See https://github.com/hapifhir/hapi-fhir/issues/7223
 			@Index(
 					name = "IDX_RL_SRCPATH_TGTURL",
-					columnList = "SRC_PATH, TARGET_RESOURCE_URL, PARTITION_ID, SRC_RESOURCE_ID")
+					columnList = "SRC_PATH, TARGET_RESOURCE_URL, PARTITION_ID, SRC_RESOURCE_ID"),
+			// FUT1-15876 when target resource is not local, we need TARGET_RESOURCE_URL to be the leading column
+			@Index(
+					name = "IDX_RL_TGT_URL_v2",
+					columnList = "TARGET_RESOURCE_URL, SRC_PATH, SRC_RESOURCE_ID, TARGET_RESOURCE_TYPE,PARTITION_ID")
 		})
 @IdClass(IdAndPartitionId.class)
 public class ResourceLink extends BaseResourceIndex {

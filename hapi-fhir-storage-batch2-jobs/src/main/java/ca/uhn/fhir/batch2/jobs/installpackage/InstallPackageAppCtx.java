@@ -32,12 +32,14 @@ import ca.uhn.fhir.jpa.packages.IHapiPackageCacheManager;
 import ca.uhn.fhir.jpa.packages.IPackageInstallerSvc;
 import ca.uhn.fhir.jpa.packages.PackageInstallOutcomeJson;
 import ca.uhn.fhir.jpa.searchparam.registry.ISearchParamRegistryController;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import static ca.uhn.fhir.util.Batch2JobDefinitionConstants.INSTALL_PACKAGE;
 
 @Configuration
+@ConditionalOnProperty(name = "hapi.fhir.terminology.enabled", havingValue = "true", matchIfMissing = true)
 public class InstallPackageAppCtx {
 
 	@Bean("installPackageJobDefinition")

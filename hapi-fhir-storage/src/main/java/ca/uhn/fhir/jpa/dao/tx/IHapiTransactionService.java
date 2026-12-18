@@ -158,6 +158,11 @@ public interface IHapiTransactionService {
 		IExecutionBuilder readOnly();
 
 		/**
+		 * Transaction timeout in seconds (FUT1-8341).
+		 */
+		IExecutionBuilder withTimeout(int theTimeout);
+
+		/**
 		 * Mark the transaction as read-only, if {@literal theReadOnly} is true.
 		 *
 		 * @since 8.6.0

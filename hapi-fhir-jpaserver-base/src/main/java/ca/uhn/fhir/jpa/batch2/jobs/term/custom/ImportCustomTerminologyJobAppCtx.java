@@ -26,6 +26,7 @@ import ca.uhn.fhir.jpa.api.dao.DaoRegistry;
 import ca.uhn.fhir.jpa.batch2.jobs.term.base.*;
 import ca.uhn.fhir.jpa.dao.tx.IHapiTransactionService;
 import ca.uhn.fhir.jpa.term.api.ITermCodeSystemStorageSvc;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -36,6 +37,7 @@ import static ca.uhn.fhir.jpa.batch2.jobs.term.base.TerminologyConstants.STEP_WE
 import static ca.uhn.fhir.jpa.batch2.jobs.term.base.TerminologyConstants.STEP_WEIGHT_GENERATE_CONCEPT_CLOSURES;
 
 @Configuration
+@ConditionalOnProperty(name = "hapi.fhir.terminology.enabled", havingValue = "true", matchIfMissing = true)
 public class ImportCustomTerminologyJobAppCtx {
 
 	public static final String JOB_ID_IMPORT_CUSTOM_TERMINOLOGY = "IMPORT_CUSTOM_TERMINOLOGY";

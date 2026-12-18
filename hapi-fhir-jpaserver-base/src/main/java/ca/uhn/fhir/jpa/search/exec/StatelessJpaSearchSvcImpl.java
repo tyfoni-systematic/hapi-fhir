@@ -122,6 +122,7 @@ public class StatelessJpaSearchSvcImpl implements IStatelessJpaSearchSvc {
 				.withRequest(theRequestDetails)
 				.withRequestPartitionId(theRequestPartitionId)
 				.readOnly()
+				.withTimeout(myStorageSettings.getSearchQueryTimeout())
 				.execute(() -> {
 
 					// Interceptor: STORAGE_PRESEARCH_EXECUTED

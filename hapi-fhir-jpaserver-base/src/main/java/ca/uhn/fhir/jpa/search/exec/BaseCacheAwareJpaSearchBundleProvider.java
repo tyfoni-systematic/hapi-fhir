@@ -75,6 +75,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 import org.springframework.transaction.UnexpectedRollbackException;
+import org.springframework.transaction.annotation.Isolation;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -427,6 +428,8 @@ public abstract class BaseCacheAwareJpaSearchBundleProvider implements IBundlePr
 					.withRequest(myRequestDetails)
 					.withRequestPartitionId(myRequestPartitionId)
 					.withMaxRetries(3)
+					.withIsolation(Isolation.READ_COMMITTED)
+					.withTimeout(myStorageSettings.getSearchQueryTimeout())
 					.execute(() -> initializeSearchInsideTransaction(theFromIndex, theToIndex));
 		} catch (ResourceGoneException e) {
 			ourLog.info("Aborted search: {}", e.getMessage());

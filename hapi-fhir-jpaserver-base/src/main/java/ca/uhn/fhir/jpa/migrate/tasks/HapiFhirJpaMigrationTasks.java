@@ -136,6 +136,26 @@ public class HapiFhirJpaMigrationTasks extends BaseMigrationTasks<VersionEnum> {
 		init880();
 		init8_10_0();
 		init8_12_0();
+		init9_0_0();
+	}
+
+	protected void init9_0_0() {
+		Builder version = forVersion(VersionEnum.V9_0_0);
+
+		// FUT1-25090 performs the copy of 7.2.0.20240409.2 (migrateBlobToBinary PROP_VAL_LOB to PROP_VAL_BIN), which
+		// is registered with doNothing(). The remaining large objects fail to load in auto-commit mode, e.g. in
+		// Hibernate Search mass indexing. The large objects themselves are left for vacuumlo.
+		version.executeRawSql(
+				"20261218.1",
+				DriverTypeEnum.POSTGRES_9_4,
+				"UPDATE TRM_CONCEPT_PROPERTY SET PROP_VAL_BIN = COALESCE(PROP_VAL_BIN, lo_get(PROP_VAL_LOB)), PROP_VAL_LOB = NULL WHERE PROP_VAL_LOB IS NOT NULL");
+
+		// FUT1-25090 performs the copy of 7.2.0.20240410.2 (PARENT_PIDS to PARENT_PIDS_VC), which is registered with
+		// doNothing(). Since 8.12 HAPI reads PARENT_PIDS as NULL, so these concepts lose their hierarchy in the index.
+		version.executeRawSql(
+				"20261218.2",
+				DriverTypeEnum.POSTGRES_9_4,
+				"UPDATE TRM_CONCEPT SET PARENT_PIDS_VC = convert_from(lo_get(PARENT_PIDS), 'UTF8'), PARENT_PIDS = NULL WHERE PARENT_PIDS_VC IS NULL AND PARENT_PIDS IS NOT NULL");
 	}
 
 	protected void init8_12_0() {
@@ -1382,6 +1402,15 @@ public class HapiFhirJpaMigrationTasks extends BaseMigrationTasks<VersionEnum> {
 
 		// This fix will work for MSSQL or Oracle.
 		version.addTask(new ForceIdMigrationFixTask(version.getRelease(), "20231222.1"));
+
+		// FUT1-15876 when target resource is not local, we need TARGET_RESOURCE_URL to be the leading column
+		Builder.BuilderWithTableName linkTable = version.onTable("HFJ_RES_LINK");
+		linkTable
+				.addIndex("20240101.1", "IDX_RL_TGT_URL_v2")
+				.unique(false)
+				.online(true)
+				.withColumns(
+						"TARGET_RESOURCE_URL", "SRC_PATH", "SRC_RESOURCE_ID", "TARGET_RESOURCE_TYPE", "PARTITION_ID");
 
 		// add index to Batch2WorkChunkEntity
 		Builder.BuilderWithTableName workChunkTable = version.onTable("BT2_WORK_CHUNK");

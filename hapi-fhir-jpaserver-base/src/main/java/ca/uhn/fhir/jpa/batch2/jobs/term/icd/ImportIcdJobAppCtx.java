@@ -36,6 +36,7 @@ import ca.uhn.fhir.jpa.batch2.jobs.term.icd.icd10cm.ImportIcd10CmStep1ExpandDist
 import ca.uhn.fhir.jpa.batch2.jobs.term.icd.icd10cm.ImportIcd10CmStep2HandleConcepts;
 import ca.uhn.fhir.jpa.dao.tx.IHapiTransactionService;
 import ca.uhn.fhir.jpa.term.api.ITermCodeSystemStorageSvc;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -51,6 +52,7 @@ import static ca.uhn.fhir.jpa.batch2.jobs.term.base.TerminologyConstants.STEP_WE
  * to see descriptions of how this job works.
  */
 @Configuration
+@ConditionalOnProperty(name = "hapi.fhir.terminology.enabled", havingValue = "true", matchIfMissing = true)
 public class ImportIcdJobAppCtx {
 
 	public static final String JOB_ID_IMPORT_ICD_10 = "IMPORT_ICD_10";
